@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardioCheck | Evaluation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">❤️ CardioCheck</div>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/predict_page">Run Diagnostics</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="card result-card">
+            <h2>Diagnostic Assessment Outcome</h2>
+            <hr style="border:0; border-top:1px solid #e2e8f0; margin: 1.5rem 0;">
+            
+            <h1 class="{% if 'Detected' in prediction_text %}detected{% else %}clean{% endif %}">
+                {{ prediction_text }}
+            </h1>
+            
+            <p style="font-size: 1.2rem;">Model Calculation Confidence: <strong>{{ confidence }}%</strong></p>
+            <p style="color: #64748b; font-size:0.9rem;">Evaluated using trained pipeline model: <em>{{ model_used }}</em></p>
+
+            <div class="suggestions-box">
+                <h3>Recommended Actions & Proactive Steps</h3>
+                <ul>
+                    {% for item in suggestions %}
+                        <li style="margin-bottom: 0.5rem; line-height: 1.4;">{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <div style="margin-top: 2.5rem;">
+                <a href="/predict_page" class="btn">Test Another Profile</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardioCheck | Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">❤️ CardioCheck</div>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/predict_page">Run Diagnostics</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-section">
+            <h1>Predictive Heart Health Modeling</h1>
+            <p>Utilize optimized Machine Learning algorithms to analyze medical markers and determine underlying cardiovascular indicators early.</p>
+            <br>
+            <a href="/predict_page" class="btn">Get Started Now</a>
+        </section>
+
+        <h2>Exploratory Medical Data Visualizations</h2>
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>Dataset Correlation Profiles</h3>
+                <img src="{{ url_for('static', filename='correlation_map.png') }}" alt="Correlation Heatmap">
+            </div>
+            <div class="card">
+                <h3>Age Brackets Evaluated</h3>
+                <img src="{{ url_for('static', filename='age_dist.png') }}" alt="Age Distribution">
+            </div>
+            <div class="card">
+                <h3>Gender Demographics</h3>
+                <img src="{{ url_for('static', filename='gender_dist.png') }}" alt="Gender Distribution">
+            </div>
+            <div class="card">
+                <h3>Target Balance Matrix</h3>
+                <img src="{{ url_for('static', filename='target_dist.png') }}" alt="Target Distribution">
+            </div>
+        </div>
+    </main>
+</body>
+</html>
